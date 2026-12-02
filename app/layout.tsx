@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Fraunces, Manrope } from 'next/font/google'
 import './globals.css'
+import { SITE, SITE_TITLE } from '@/lib/positioning'
 import MotionProvider from "@/components/client/motion-provider"
 
 const fraunces = Fraunces({
@@ -15,8 +16,9 @@ const manrope = Manrope({
 })
 
 export const metadata: Metadata = {
-  title: "Patrick's Mindgarden",
-  description: 'Creative Designer, AI-augmented developer and musician living in Berlin.',
+  metadataBase: new URL(SITE.url),
+  title: SITE_TITLE,
+  description: SITE.description,
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

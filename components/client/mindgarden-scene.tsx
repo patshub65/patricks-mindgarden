@@ -5,6 +5,7 @@ import { m, useReducedMotion } from "framer-motion"
 import { resolveLayout } from "@/lib/cards"
 import IllustrationCard from "@/components/client/illustration-card"
 import GalleryOverlay from "@/components/client/gallery-overlay"
+import { SITE } from "@/lib/positioning"
 
 const EASE_OUT = [0.16, 1, 0.3, 1] as const
 
@@ -138,7 +139,7 @@ export default function MindgardenScene() {
             textWrap: "balance",
             marginBottom: isMobile ? 10 : 14,
           } as React.CSSProperties}>
-            a versatile designer with an artistic edge.
+            {SITE.title}
           </h1>
           <p style={{
             margin: 0,
@@ -153,7 +154,26 @@ export default function MindgardenScene() {
             textWrap: "balance",
             textShadow: "0 1px 8px rgba(0,0,0,0.12)",
           } as React.CSSProperties}>
-            Hi there! I&apos;m Patrick, and I work at the intersection of web, UX/UI and branding. My experience spans 8+ years in the industry, working in agencies and freelancing for clients in the culture, tech and health sectors.
+            {SITE.subline}
+          </p>
+          <p style={{
+            margin: 0,
+            marginTop: isMobile ? 10 : 14,
+            fontSize: isMobile ? 13 : 14,
+            lineHeight: 1.6,
+            fontFamily: "var(--font-body)",
+            color: "rgba(255,255,255,0.72)",
+            textAlign: "center",
+            textShadow: "0 1px 8px rgba(0,0,0,0.12)",
+            pointerEvents: "auto",
+          } as React.CSSProperties}>
+            <a href={`mailto:${SITE.email}`} style={{ color: "rgba(255,255,255,0.92)" }}>{SITE.email}</a>
+            {SITE.cvDe && (
+              <>
+                <span aria-hidden="true"> · </span>
+                <a href={SITE.cvDe} target="_blank" rel="noopener" style={{ color: "rgba(255,255,255,0.92)" }}>CV (PDF, Deutsch)</a>
+              </>
+            )}
           </p>
         </m.div>
       </div>
