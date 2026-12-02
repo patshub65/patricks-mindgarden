@@ -168,8 +168,12 @@ export default function MindgardenScene() {
             pointerEvents: "auto",
           } as React.CSSProperties}>
             <a href={`mailto:${SITE.email}`} style={{ color: "rgba(255,255,255,0.92)" }}>{SITE.email}</a>
-            <span aria-hidden="true"> · </span>
-            <a href={SITE.cvDe} target="_blank" rel="noopener" style={{ color: "rgba(255,255,255,0.92)" }}>CV (PDF, Deutsch)</a>
+            {SITE.cvDe && (
+              <>
+                <span aria-hidden="true"> · </span>
+                <a href={SITE.cvDe} target="_blank" rel="noopener" style={{ color: "rgba(255,255,255,0.92)" }}>CV (PDF, Deutsch)</a>
+              </>
+            )}
           </p>
         </m.div>
       </div>

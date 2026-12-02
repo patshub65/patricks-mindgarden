@@ -9,8 +9,8 @@ export const SITE = {
   url: "https://patrickcaire.me",
   // Same address as on /impressum
   email: "patrick.caire@gmail.com",
-  // German CV placeholder path. The PDF is not committed: a corrected CV (school name, phone number) is pending from the user.
-  cvDe: "/cv/patrick-caire-cv-de.pdf",
-} as const
+  // Set to "/cv/patrick-caire-cv-de.pdf" once the corrected PDF is in public/cv/. While null, the CV link is hidden.
+  cvDe: null as string | null,
+}
 
 export const SITE_TITLE = `${SITE.name} — ${SITE.title}`

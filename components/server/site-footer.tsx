@@ -36,10 +36,14 @@ export default function SiteFooter({ tone = "light", showContact = false }: Site
           <a href={`mailto:${SITE.email}`} style={{ color: strong, textDecoration: "none" }}>
             {SITE.email}
           </a>
-          <span aria-hidden="true">·</span>
-          <a href={SITE.cvDe} target="_blank" rel="noopener" style={{ color: strong, textDecoration: "none" }}>
-            CV (PDF, Deutsch)
-          </a>
+          {SITE.cvDe && (
+            <>
+              <span aria-hidden="true">·</span>
+              <a href={SITE.cvDe} target="_blank" rel="noopener" style={{ color: strong, textDecoration: "none" }}>
+                CV (PDF, Deutsch)
+              </a>
+            </>
+          )}
           <span aria-hidden="true">·</span>
         </>
       )}
